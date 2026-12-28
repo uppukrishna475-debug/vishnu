@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+jinja2
+numpy
+pandas
+matplotlib
+pydantic
+python-multipart
+scikit-learn
+seaborn
+joblib
