@@ -2,36 +2,25 @@
 from fastapi import FastAPI, Request, Form
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
-
 from pathlib import Path
 import joblib
 import numpy as np
 
-
-# Create FastAPI application
 app = FastAPI()
 
-
-# Get project directory
+# Project paths
 BASE_DIR = Path(__file__).resolve().parent
 
-
-# Load trained ML pipeline
+# Load ML model
 model_path = BASE_DIR / "iris_pipeline.pkl"
-
 model = joblib.load(model_path)
 
-print("Iris pipeline loaded successfully!")
-print("Model type:", type(model))
-
-
-# Configure HTML templates
+# HTML templates
 templates = Jinja2Templates(
     directory=str(BASE_DIR / "templates")
 )
 
-
-# Configure static files (CSS)
+# CSS files
 app.mount(
     "/static",
     StaticFiles(directory=str(BASE_DIR / "static")),
@@ -39,72 +28,50 @@ app.mount(
 )
 
 
-# Target names mapping
-target_names = {
-    0: "Iris Setosa",
-    1: "Iris Versicolor",
-    2: "Iris Virginica"
-}
-
-
 # Home page
 @app.get("/")
-def home(request: Request):
-
+async def home(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="index.html",
-        context={
-            "prediction": None,
-            "error": None
-        }
+        context={}
     )
 
 
-# Prediction page
+# Prediction
 @app.post("/predict")
-def predict(
+async def predict(
     request: Request,
-
     sepal_length: float = Form(...),
     sepal_width: float = Form(...),
     petal_length: float = Form(...),
     petal_width: float = Form(...)
 ):
 
+    input_data = np.array([[
+        sepal_length,
+        sepal_width,
+        petal_length,
+        petal_width
+    ]])
+
+    prediction = model.predict(input_data)[0]
+
+    flower_names = {
+        0: "Iris Setosa",
+        1: "Iris Versicolor",
+        2: "Iris Virginica"
+    }
+
     try:
+        result = flower_names.get(int(prediction), str(prediction))
+    except (ValueError, TypeError):
+        result = str(prediction)
 
-        # Convert input into NumPy array
-        data = np.array([[
-            sepal_length,
-            sepal_width,
-            petal_length,
-            petal_width
-        ]])
-
-        # Predict using ML pipeline
-        result = model.predict(data)
-
-        # Convert numeric output into flower name
-        prediction = target_names[int(result[0])]
-
-        # Display prediction
-        return templates.TemplateResponse(
-            request=request,
-            name="index.html",
-            context={
-                "prediction": prediction,
-                "error": None
-            }
-        )
-
-    except Exception as e:
-
-        return templates.TemplateResponse(
-            request=request,
-            name="index.html",
-            context={
-                "prediction": None,
-                "error": str(e)
-            }
-        )
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={
+            "prediction": result
+        }
+    )
