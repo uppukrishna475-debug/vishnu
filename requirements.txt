@@ -10,4 +10,4 @@ scikit-learn
 seaborn
 joblib
 pytest
-httpx
+httpx2

@@ -36,7 +36,7 @@ async def home(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="index.html",
-        context={}
+        context={"measurements": {}}
     )
 
 
@@ -75,6 +75,12 @@ async def predict(
         request=request,
         name="index.html",
         context={
-            "prediction": result
+            "prediction": result,
+            "measurements": {
+                "sepal_length": sepal_length,
+                "sepal_width": sepal_width,
+                "petal_length": petal_length,
+                "petal_width": petal_width,
+            },
         }
     )

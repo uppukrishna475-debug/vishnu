@@ -26,6 +26,10 @@ def test_predict_page():
 
     assert response.status_code == 200
     assert "Iris Setosa" in response.text
+    assert 'value="5.1"' in response.text
+    assert 'value="3.5"' in response.text
+    assert 'value="1.4"' in response.text
+    assert 'value="0.2"' in response.text
 
 
 def test_predict_requires_all_measurements():

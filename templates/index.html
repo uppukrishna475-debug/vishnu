@@ -90,28 +90,28 @@
                         <div class="field-group">
                             <label for="sepal_length"><span class="field-mark sepal-mark"></span>Sepal length</label>
                             <div class="input-wrap">
-                                <input id="sepal_length" type="number" step="any" name="sepal_length" placeholder="5.1" min="0" required>
+                                <input id="sepal_length" type="number" step="any" name="sepal_length" value="{{ measurements.get('sepal_length', '') }}" placeholder="5.1" min="0" required>
                                 <span>cm</span>
                             </div>
                         </div>
                         <div class="field-group">
                             <label for="sepal_width"><span class="field-mark sepal-mark"></span>Sepal width</label>
                             <div class="input-wrap">
-                                <input id="sepal_width" type="number" step="any" name="sepal_width" placeholder="3.5" min="0" required>
+                                <input id="sepal_width" type="number" step="any" name="sepal_width" value="{{ measurements.get('sepal_width', '') }}" placeholder="3.5" min="0" required>
                                 <span>cm</span>
                             </div>
                         </div>
                         <div class="field-group">
                             <label for="petal_length"><span class="field-mark petal-mark"></span>Petal length</label>
                             <div class="input-wrap">
-                                <input id="petal_length" type="number" step="any" name="petal_length" placeholder="1.4" min="0" required>
+                                <input id="petal_length" type="number" step="any" name="petal_length" value="{{ measurements.get('petal_length', '') }}" placeholder="1.4" min="0" required>
                                 <span>cm</span>
                             </div>
                         </div>
                         <div class="field-group">
                             <label for="petal_width"><span class="field-mark petal-mark"></span>Petal width</label>
                             <div class="input-wrap">
-                                <input id="petal_width" type="number" step="any" name="petal_width" placeholder="0.2" min="0" required>
+                                <input id="petal_width" type="number" step="any" name="petal_width" value="{{ measurements.get('petal_width', '') }}" placeholder="0.2" min="0" required>
                                 <span>cm</span>
                             </div>
                         </div>
