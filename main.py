@@ -4,16 +4,18 @@ from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 import joblib
-import numpy as np
+import pandas as pd
 
 app = FastAPI()
 
 # Project paths
 BASE_DIR = Path(__file__).resolve().parent
 
-# Load ML model
-model_path = BASE_DIR / "iris_pipeline.pkl"
+# Load ML model artifacts
+model_path = BASE_DIR / "iris_model.pkl"
+scaler_path = BASE_DIR / "iris_scaler.pkl"
 model = joblib.load(model_path)
+scaler = joblib.load(scaler_path)
 
 # HTML templates
 templates = Jinja2Templates(
@@ -48,14 +50,15 @@ async def predict(
     petal_width: float = Form(...)
 ):
 
-    input_data = np.array([[
-        sepal_length,
-        sepal_width,
-        petal_length,
-        petal_width
-    ]])
+    input_data = pd.DataFrame([{
+        "sepal length (cm)": sepal_length,
+        "sepal width (cm)": sepal_width,
+        "petal length (cm)": petal_length,
+        "petal width (cm)": petal_width
+    }])
 
-    prediction = model.predict(input_data)[0]
+    scaled_input = scaler.transform(input_data)
+    prediction = model.predict(scaled_input)[0]
 
     flower_names = {
         0: "Iris Setosa",

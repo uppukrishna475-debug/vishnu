@@ -9,3 +9,5 @@ python-multipart
 scikit-learn
 seaborn
 joblib
+pytest
+httpx
